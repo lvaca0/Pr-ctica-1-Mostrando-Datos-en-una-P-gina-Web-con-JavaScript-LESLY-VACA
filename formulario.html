@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formulario tarea</title>
+</head>
+<body>
+
+    <h2>Formulario de la tarea de lesly</h2>
+
+    <form id="formulario">
+        Nombre:
+        <input type="text" id="nombre"><br><br>
+
+        Edad:
+        <input type="number" id="edad"><br><br>
+
+        Correo:
+        <input type="email" id="correo"><br><br>
+
+        <button type="submit">Mostrar</button>
+        <button type="button" id="borrar">Borrar</button>
+    </form>
+
+    <p id="mensaje" style="color:red;"></p>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        var formulario = document.getElementById("formulario");
+        var borrar = document.getElementById("borrar");
+
+        formulario.addEventListener("submit", function(event){
+
+            event.preventDefault();
+
+            var nombre = document.getElementById("nombre").value;
+            var edad = document.getElementById("edad").value;
+            var correo = document.getElementById("correo").value;
+
+            if(nombre == "" || edad == "" || correo == ""){
+                document.getElementById("mensaje").textContent =
+                "Todos los campos son obligatorios";
+                document.getElementById("resultado").textContent = "";
+            } else {
+
+                document.getElementById("mensaje").textContent = "";
+
+                document.getElementById("resultado").textContent =
+                "Nombre: " + nombre + " | Edad: " + edad + " | Correo: " + correo;
+
+                // Cambio de color en el mostrar info
+                document.getElementById("resultado").style.backgroundColor = "lightblue";
+
+                // Mostrar en consola
+                console.log("Nombre:", nombre);
+                console.log("Edad:", edad);
+                console.log("Correo:", correo);
+            }
+        });
+
+        borrar.addEventListener("click", function(){
+            document.getElementById("nombre").value = "";
+            document.getElementById("edad").value = "";
+            document.getElementById("correo").value = "";
+            document.getElementById("resultado").textContent = "";
+            document.getElementById("mensaje").textContent = "";
+        });
+
+    </script>
+
+</body>
+</html>
